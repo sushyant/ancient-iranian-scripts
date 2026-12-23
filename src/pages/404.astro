@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ui from '../copy/ui.js';
+import { address } from '../lib/pages.js';
+---
+<Base lang="en" page="" title={`${ui.en.missing} | ${ui.en.site}`} description={ui.en.missing} index={false}>
+  <PageHead lang="en" title={ui.en.missing} />
+  <div class="page-body"><div class="wrap"><p class="at-lead">This address does not exist. <a href={address('en')}>Write a name</a> or <a href={address('fa')} lang="fa">پارسی</a>.</p></div></div>
+</Base>
