@@ -1,0 +1,19 @@
+---
+// Sushyant John Watkinson | https://sushyant.com
+import Icon from './Icon.astro';
+import ui from '../copy/ui.js';
+import { address, file } from '../lib/pages.js';
+const { lang, page } = Astro.props;
+const LANGS = [['en', 'en-GB', 'English'], ['fa', 'fa', 'پارسی']];
+---
+<details class="lang" data-lang-switch>
+  <summary aria-label={ui[lang].language} title={ui[lang].language}>
+    <img class="flag flag-now" src={file(`flags/${lang}.svg`)} alt="" width="27" height="18" />
+    <Icon name="chevron" class="chev" />
+  </summary>
+  <ul class="lang-menu" role="list">
+    {LANGS.map(([code, tag, label]) => (
+      <li><a href={address(code, page)} lang={tag} hreflang={tag} aria-current={code === lang ? 'true' : undefined}><img class="flag" src={file(`flags/${code}.svg`)} alt="" width="27" height="18" /><span class="name">{label}</span></a></li>
+    ))}
+  </ul>
+</details>

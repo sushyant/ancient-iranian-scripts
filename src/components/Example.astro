@@ -1,0 +1,8 @@
+---
+// Words from an ancient text, with their reading. signs: keys with "-" (Old Persian) or a space between them; "#103d1" gives a sign by its code
+import { codeOf } from '../engine/index.js';
+import { wordSvg } from '../lib/signs.js';
+const { script, signs, caption } = Astro.props;
+const codes = signs.split(script === 'op' ? /-| / : ' ').filter(Boolean).map((k) => k[0] === '#' ? parseInt(k.slice(1), 16) : codeOf(script, k));
+---
+<figure class="ex"><Fragment set:html={wordSvg(codes, script)} /><figcaption>{caption}</figcaption></figure>

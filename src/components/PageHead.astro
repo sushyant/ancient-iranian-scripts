@@ -1,0 +1,11 @@
+---
+import ui from '../copy/ui.js';
+import { address } from '../lib/pages.js';
+const { lang, title } = Astro.props;
+---
+<section class="page-head at-head">
+  <div class="wrap">
+    <h1>{title}</h1>
+    <ol class="crumbs"><li><a href={address(lang)}>{ui[lang].back}</a></li><li aria-current="page"><span>{title}</span></li></ol>
+  </div>
+</section>

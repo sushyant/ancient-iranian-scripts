@@ -1,0 +1,7 @@
+---
+import { PAGES, address } from '../lib/pages.js';
+const { lang, page, ...rest } = Astro.props;
+---
+<nav {...rest}>
+  {PAGES.map((p) => <a href={address(lang, p.id)} aria-current={p.id === page ? 'page' : undefined}>{p[lang]}</a>)}
+</nav>

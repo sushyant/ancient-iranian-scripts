@@ -1,0 +1,21 @@
+---
+// The table of signs of one script. chart: sounds, words (Old Persian) or letters (Avestan, Pahlavi)
+import { SCRIPTS } from '../engine/index.js';
+import { signSvg } from '../lib/signs.js';
+const { script, chart, lang } = Astro.props, map = SCRIPTS[script].map;
+const CONSONANTS = 'k g x c j t θ ç d n p b f m y r l v s z š h'.split(' ');
+const rows = [['a', 'i', 'u'], ...CONSONANTS.map((k) => [k, k + 'i', k + 'u'])];
+const WORDS = [[0x103c8, 'اهورامزدا', 'Auramazdā'], [0x103c9, 'اهورامزدا، شکل دوم', 'Auramazdā, second form'], [0x103ca, 'اهورامزدا، حالت وابسته', 'Auramazdā, of Auramazdā'], [0x103cb, 'شاه', 'king'], [0x103cc, 'سرزمین', 'land'], [0x103cd, 'سرزمین، شکل دوم', 'land, second form'], [0x103ce, 'خدا', 'god'], [0x103cf, 'زمین', 'earth'], [0x103d0, 'جداکنندهٔ واژه', 'word divider'], [0x103d1, '1', '1'], [0x103d2, '2', '2'], [0x103d3, '10', '10'], [0x103d4, '20', '20'], [0x103d5, '100', '100']];
+/* r has the shape of w in Pahlavi, and l is a guest in Avestan */
+const letters = Object.keys(map).filter((k) => !'_.:'.includes(k) && !(script === 'ph' && k === 'r')).map((k) => [map[k], script === 'ph' && k === 'w' ? 'w, r' : script === 'av' && k === 'l' ? 'l *' : k]);
+const cells = chart === 'words' ? WORDS.map(([c, fa, en]) => [c, lang === 'fa' ? fa : en]) : letters;
+---
+{chart === 'sounds' ? (
+  <div class="chart chart-sounds">
+    {rows.map((row) => <div class="syl">{row.map((k) => map[k] ? <button type="button" class="cell" aria-pressed="false" data-code={map[k]} data-label={k}><Fragment set:html={signSvg(map[k])} /><bdi>{k}</bdi></button> : <div class="cell none" />)}</div>)}
+  </div>
+) : (
+  <div class:list={['chart', chart === 'words' ? 'chart-words' : 'chart-letters']}>
+    {cells.map(([code, label]) => <button type="button" class="cell" aria-pressed="false" data-code={code} data-label={label}><Fragment set:html={signSvg(code)} /><bdi>{label}</bdi></button>)}
+  </div>
+)}

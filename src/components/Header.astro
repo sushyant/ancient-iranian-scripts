@@ -1,0 +1,29 @@
+---
+// Header and side menu. Sushyant John Watkinson | https://sushyant.com
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import Nav from './Nav.astro';
+import ui from '../copy/ui.js';
+import { address } from '../lib/pages.js';
+const { lang, page } = Astro.props, t = ui[lang];
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href={address(lang)} aria-label={t.site}><Logo /></a>
+    <Nav class="nav" aria-label={t.menu} lang={lang} page={page} />
+    <div class="tools">
+      <LangSwitch lang={lang} page={page} />
+      <button class="icon-btn menu-btn" type="button" aria-controls="side-menu" aria-expanded="false" aria-label={t.menu} data-menu-open><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" data-menu-backdrop hidden></div>
+<aside class="drawer" id="side-menu" aria-label={t.menu} aria-hidden="true" inert data-menu>
+  <div class="drawer-head">
+    <a class="brand" href={address(lang)} aria-label={t.site}><Logo /></a>
+    <button class="icon-btn" type="button" aria-label={t.close} data-menu-close><Icon name="close" /></button>
+  </div>
+  <Nav class="drawer-nav" aria-label={t.menu} lang={lang} page={page} />
+</aside>
