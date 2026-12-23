@@ -1,0 +1,19 @@
+{
+  "name": "ancient-iranian-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Write any name in Old Persian cuneiform, Avestan and Inscriptional Pahlavi",
+  "author": "Sushyant John Watkinson (https://sushyant.com)",
+  "homepage": "https://sushyant.github.io/ancient-iranian-scripts/",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  }
+}
