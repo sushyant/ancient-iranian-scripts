@@ -1,0 +1,42 @@
+---
+// Ancient Iranian Scripts | Designed, written and built by Sushyant John Watkinson | https://sushyant.com
+import '../styles/base.css';
+import '../styles/tool.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { address, file } from '../lib/pages.js';
+import ui from '../copy/ui.js';
+const { lang, page = '', title, description, index = true } = Astro.props;
+const full = (path) => new URL(path, Astro.site).href;
+---
+<!doctype html>
+<!-- Ancient Iranian Scripts | Designed, written and built by Sushyant John Watkinson | https://sushyant.com -->
+<html lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'} class="at-page" data-base={file('')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Sushyant John Watkinson" />
+    {!index && <meta name="robots" content="noindex" />}
+    {index && (
+      <Fragment>
+        <link rel="canonical" href={full(address(lang, page))} />
+        <link rel="alternate" hreflang="en" href={full(address('en', page))} />
+        <link rel="alternate" hreflang="fa" href={full(address('fa', page))} />
+        <link rel="alternate" hreflang="x-default" href={full(address('en', page))} />
+      </Fragment>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ui[lang].site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={file('favicon.svg')} />
+  </head>
+  <body id="top">
+    <Header lang={lang} page={page} />
+    <main id="main" class="at"><slot /></main>
+    <Footer lang={lang} />
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>
