@@ -9,5 +9,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', assets: 'assets' },
   integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en-GB', pe: 'fa' } } })],
-  vite: { build: { target: 'es2018', cssTarget: 'safari14' } },
+  vite: { build: { target: 'es2018', cssTarget: ['safari15', 'chrome90', 'firefox90'] } },
 });
