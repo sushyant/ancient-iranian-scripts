@@ -1,0 +1,34 @@
+---
+// The page about one script. The text comes from src/copy/
+import Base from '../layouts/Base.astro';
+import Example from '../components/Example.astro';
+import PageHead from '../components/PageHead.astro';
+import SignChart from '../components/SignChart.astro';
+import ui from '../copy/ui.js';
+import { SCRIPTS } from '../engine/index.js';
+import { signSvg } from '../lib/signs.js';
+const { lang, copy } = Astro.props, { script } = copy;
+/* the sign shown large before the visitor chooses one */
+const first = script === 'op' ? 'k' : 'š', code = SCRIPTS[script].map[first];
+const description = copy.lead[lang].split(/(?<=[.؟])\s/)[0];
+---
+<Base lang={lang} page={copy.id} title={`${copy.title[lang]} | ${ui[lang].site}`} description={description}>
+  <PageHead lang={lang} title={copy.title[lang]} />
+  <div class="page-body">
+    <div class="wrap signs-grid">
+      <div class="script" data-script={script}>
+        <p class="at-lead">{copy.lead[lang]}</p>
+        <dl class="facts">{copy.facts.map((f) => <div><dt>{f.label[lang]}</dt><dd class={f.value.en === f.value.fa ? 'code' : undefined}>{f.value[lang]}</dd></div>)}</dl>
+        {copy.body.map((b) => {
+          if (b.type === 'heading') return <h2 class="at-h">{b[lang]}</h2>;
+          if (b.type === 'text') return <p set:html={b[lang]} />;
+          if (b.type === 'chart') return <SignChart script={script} chart={b.chart} lang={lang} />;
+          if (b.type === 'timeline') return <ol class="timeline">{b.rows.map((row) => <li><b>{row.date[lang]}</b><span>{row[lang]}</span></li>)}</ol>;
+          return <Example script={script} signs={b.signs} caption={b[lang]} />;
+        })}
+      </div>
+      <div class="big" aria-live="polite"><Fragment set:html={signSvg(code)} /><div><b>{first}</b><bdi>U+{code.toString(16).toUpperCase()}</bdi></div></div>
+    </div>
+  </div>
+  <script>import '../scripts/script-page.js';</script>
+</Base>

@@ -1,0 +1,34 @@
+---
+// Recorded names. The cards are made while the site is built; the script only filters them.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import tool from '../copy/tool.js';
+import ui from '../copy/ui.js';
+import { ANCIENT, RECORDED, codeOf, norm } from '../engine/index.js';
+import { address } from '../lib/pages.js';
+import { wordSvg } from '../lib/signs.js';
+const { lang } = Astro.props, t = ui[lang].names;
+const forms = (r) => ANCIENT.filter((s) => r[s]).map((s) => { const keys = r[s].split(s === 'op' ? '-' : ' '); return { svg: wordSvg(keys.map((k) => codeOf(s, k)), s), text: keys.map((k) => (k === '_' ? ' ' : k)).join(s === 'op' ? '-' : '') }; });
+---
+<Base lang={lang} page="names" title={`${t.title} | ${ui[lang].site}`} description={t.about}>
+  <PageHead lang={lang} title={t.title} />
+  <div class="page-body">
+    <div class="wrap">
+      <p class="at-lead">{t.lead}</p>
+      <div class="find-row">
+        <input id="nameFind" class="at-find" type="search" aria-label={t.find} placeholder={t.find} />
+        <div class="chips" id="nameBy">{['all', ...ANCIENT].map((s) => <button class="chip" type="button" data-v={s} aria-pressed={s === 'all' ? 'true' : 'false'}>{s === 'all' ? t.all : tool[lang].s[s]}</button>)}</div>
+      </div>
+      <div id="nameGrid">
+        {RECORDED.map((r) => (
+          <a class="nm" href={`${address(lang)}?name=${encodeURIComponent(lang === 'fa' ? r.fa : r.la)}`} data-find={`${norm(r.fa)} ${r.la.toLowerCase()}`} data-in={ANCIENT.filter((s) => r[s]).join(' ')}>
+            <span class="nm-h"><b>{lang === 'fa' ? r.fa : r.la}</b><bdi>{lang === 'fa' ? r.la : r.fa}</bdi></span>
+            {forms(r).map((f) => <span class="nm-r"><Fragment set:html={f.svg} /><bdi>{f.text}</bdi></span>)}
+          </a>
+        ))}
+      </div>
+      <p id="nameNone" hidden>{t.none}</p>
+    </div>
+  </div>
+  <script>import '../scripts/names-page.js';</script>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import sources from '../copy/sources.js';
+import ui from '../copy/ui.js';
+const { lang } = Astro.props, t = ui[lang].sources;
+---
+<Base lang={lang} page="sources" title={`${t.title} | ${ui[lang].site}`} description={t.about}>
+  <PageHead lang={lang} title={t.title} />
+  <div class="page-body">
+    <div class="wrap">
+      {sources.map((g) => (
+        <Fragment>
+          <h2 class="at-h">{g.title[lang]}</h2>
+          <ul class="src">{g.items.map((s) => <li>{s.url ? <a href={s.url}><bdi>{s.title}</bdi></a> : <bdi>{s.title}</bdi>}</li>)}</ul>
+        </Fragment>
+      ))}
+    </div>
+  </div>
+</Base>
