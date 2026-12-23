@@ -3,8 +3,8 @@
 import Base from '../layouts/Base.astro';
 import ui from '../copy/ui.js';
 const { lang } = Astro.props, t = ui[lang].write;
-const UNDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" transform="translate(0 -3)"/></svg>';
-const REDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="transform:translateY(-3px) scaleX(-1);transform-origin:12px 12px" d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></svg>';
+const UNDO = '<svg data-site="Sushyant John Watkinson | https://sushyant.com" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" transform="translate(0 -3)"/></svg>';
+const REDO = '<svg data-site="Sushyant John Watkinson | https://sushyant.com" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path style="transform:translateY(-3px) scaleX(-1);transform-origin:12px 12px" d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></svg>';
 ---
 <Base lang={lang} page="" title={t.tab} description={t.about}>
   <section class="page-head at-head">
